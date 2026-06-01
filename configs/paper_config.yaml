@@ -1,0 +1,71 @@
+data:
+  file: data/data.csv
+  id_column: ID
+  target: PPV
+  features:
+    - a
+    - b
+    - HD
+    - SD
+    - q
+    - MC
+    - CL
+    - SL
+    - NH
+    - NR
+    - Dis
+
+split:
+  test_size: 0.30
+  random_state: 2026
+
+preprocessing:
+  x_scaler: minmax
+  y_scaler: minmax
+
+validation:
+  inner_splits: 5
+  outer_splits: 5
+  outer_repeats: 10
+  random_state: 2026
+
+metrics:
+  optimization_fitness: MAE
+
+hybrid_search:
+  iterations: 300
+  population_size:
+    lso-rf: 200
+    po-rf: 200
+    apo-rf: 10
+    lso-dt: 200
+    lso-xgboost: 200
+  rf_bounds:
+    n_estimators: [0, 1000]
+    max_depth: [0, 100]
+  dt_bounds:
+    max_depth: [0, 100]
+  xgboost_bounds:
+    n_estimators: [0, 1000]
+    max_depth: [0, 100]
+  xgboost_fixed:
+    learning_rate: 0.05
+    subsample: 0.9
+    colsample_bytree: 0.9
+    reg_lambda: 1.0
+
+rf_baseline:
+  n_estimators: 100
+  max_depth: null
+  bootstrap: true
+
+models:
+  - rf
+  - lso-dt
+  - lso-xgboost
+  - lso-rf
+  - po-rf
+  - apo-rf
+
+runtime:
+  n_jobs: -1
